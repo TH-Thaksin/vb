@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chuẩn Hoá Gói Cước BRCĐ – Tháng 07/2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0d1b2a;
+    color: #e0e8f0;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  /* SLIDE CONTAINER */
+  .slideshow {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    padding: 48px 64px;
+    position: absolute;
+    top: 0; left: 0;
+    overflow-y: auto;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .slide.active { display: flex; flex-direction: column; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HEADER */
+  .slide-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 32px;
+    border-bottom: 2px solid #1a6fc4;
+    padding-bottom: 16px;
+  }
+
+  .slide-num {
+    background: #1a6fc4;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  h1 { font-size: 28px; font-weight: 700; color: #ffffff; line-height: 1.3; }
+  h2 { font-size: 22px; font-weight: 700; color: #4db8ff; margin-bottom: 16px; }
+  h3 { font-size: 16px; font-weight: 600; color: #90d0ff; margin: 20px 0 8px; }
+
+  /* COVER SLIDE */
+  .slide-cover {
+    background: linear-gradient(135deg, #0d1b2a 0%, #0a2a4a 60%, #0d3b6e 100%);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cover-logo {
+    font-size: 48px;
+    margin-bottom: 24px;
+  }
+
+  .cover-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .cover-sub {
+    font-size: 20px;
+    color: #4db8ff;
+    margin-bottom: 32px;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .meta-box {
+    background: rgba(26,111,196,0.2);
+    border: 1px solid #1a6fc4;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .meta-box strong { color: #4db8ff; display: block; margin-bottom: 4px; }
+
+  /* CONTENT */
+  .content { flex: 1; }
+
+  p { font-size: 15px; line-height: 1.7; margin-bottom: 10px; color: #c8d8e8; }
+
+  ul, ol { padding-left: 20px; margin-bottom: 12px; }
+  li { font-size: 15px; line-height: 1.8; color: #c8d8e8; }
+
+  /* CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(77,184,255,0.3);
+    border-radius: 10px;
+    padding: 18px;
+  }
+
+  .card-icon { font-size: 28px; margin-bottom: 10px; }
+  .card h3 { color: #4db8ff; font-size: 15px; margin: 0 0 8px; }
+  .card p { font-size: 14px; margin: 0; }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: rgba(26,111,196,0.15);
+    border-left: 4px solid #1a6fc4;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 15px;
+  }
+
+  .highlight.warning {
+    background: rgba(255,160,0,0.1);
+    border-left-color: #ffa000;
+  }
+
+  .highlight.danger {
+    background: rgba(220,50,50,0.1);
+    border-left-color: #e53935;
+  }
+
+  .highlight.success {
+    background: rgba(0,180,100,0.1);
+    border-left-color: #00c853;
+  }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 13.5px;
+  }
+
+  th {
+    background: #1a3a5c;
+    color: #4db8ff;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    border: 1px solid #1a6fc4;
+  }
+
+  td {
+    padding: 9px 12px;
+    border: 1px solid rgba(77,184,255,0.2);
+    color: #c8d8e8;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
+  tr:hover td { background: rgba(77,184,255,0.07); }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .badge-blue  { background: #1a6fc4; color: #fff; }
+  .badge-green { background: #00c853; color: #000; }
+  .badge-red   { background: #e53935; color: #fff; }
+  .badge-orange{ background: #ffa000; color: #000; }
+
+  /* TIMELINE */
+  .timeline { margin: 12px 0; }
+
+  .timeline-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .timeline-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #1a6fc4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .timeline-content { flex: 1; }
+  .timeline-date { color: #4db8ff; font-size: 13px; font-weight: 600; }
+  .timeline-title { font-size: 15px; font-weight: 600; color: #fff; margin: 2px 0 4px; }
+  .timeline-desc { font-size: 14px; color: #aac0d8; }
+
+  /* KPI */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 12px 0;
+  }
+
+  .kpi-box {
+    background: rgba(26,111,196,0.15);
+    border: 1px solid rgba(77,184,255,0.3);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .kpi-value { font-size: 32px; font-weight: 800; color: #4db8ff; }
+  .kpi-label { font-size: 13px; color: #90d0ff; margin-top: 4px; }
+
+  /* QA */
+  .qa-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(77,184,255,0.2);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .qa-q {
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffa000;
+    background: rgba(255,160,0,0.06);
+    border-bottom: 1px solid rgba(77,184,255,0.15);
+  }
+
+  .qa-a {
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #c8d8e8;
+    line-height: 1.6;
+  }
+
+  /* TWO COLS */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* NAVIGATION */
+  .nav {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(13,27,42,0.85);
+    border: 1px solid rgba(77,184,255,0.3);
+    border-radius: 30px;
+    padding: 10px 20px;
+    backdrop-filter: blur(10px);
+    z-index: 100;
+  }
+
+  .nav button {
+    background: #1a6fc4;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .nav button:hover { background: #2588e8; }
+  .nav button:disabled { background: #2a3a4a; color: #667; cursor: not-allowed; }
+
+  .nav-info {
+    font-size: 13px;
+    color: #90d0ff;
+    min-width: 100px;
+    text-align: center;
+  }
+
+  /* PROGRESS */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: #1a6fc4;
+    transition: width 0.3s;
+    z-index: 200;
+  }
+
+  /* SCROLLABLE CONTENT */
+  .slide { scrollbar-width: thin; scrollbar-color: #1a6fc4 transparent; }
+  .slide::-webkit-scrollbar { width: 5px; }
+  .slide::-webkit-scrollbar-track { background: transparent; }
+  .slide::-webkit-scrollbar-thumb { background: #1a6fc4; border-radius: 3px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .slide { padding: 24px 20px; }
+    .cover-title { font-size: 26px; }
+    .two-col { grid-template-columns: 1fr; }
+    h1 { font-size: 22px; }
+    h2 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<div class="slideshow">
+
+  <!-- SLIDE 1: COVER -->
+  <div class="slide slide-cover active" id="s1">
+    <div class="cover-logo">📡</div>
+    <div class="cover-title">Chuẩn Hoá Gói Cước BRCĐ<br>Khách Hàng Hiện Hữu</div>
+    <div class="cover-sub">Hướng dẫn triển khai tháng 07 – 09 / 2026</div>
+    <div class="cover-meta">
+      <div class="meta-box"><strong>Số văn bản</strong>4040/VNPT VNP-SP</div>
+      <div class="meta-box"><strong>Ngày ban hành</strong>25/06/2026</div>
+      <div class="meta-box"><strong>Ký duyệt</strong>P. TGĐ Nguyễn Văn Thường</div>
+      <div class="meta-box"><strong>Phạm vi</strong>Toàn quốc</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: MỤC TIÊU -->
+  <div class="slide" id="s2">
+    <div class="slide-header">
+      <span class="slide-num">01</span>
+      <h1>Mục Tiêu Chương Trình</h1>
+    </div>
+    <div class="content">
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>Tối ưu danh mục</h3>
+          <p>Chuẩn hóa danh mục gói cước BRCĐ, đơn giản hóa công tác quản lý, vận hành và triển khai sản phẩm.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔗</div>
+          <h3>Quản trị thống nhất</h3>
+          <p>Một gói cước – một chính sách giá – một quy trình quản lý – một danh mục dữ liệu áp dụng toàn mạng.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚖️</div>
+          <h3>Đồng nhất tính cước</h3>
+          <p>Đảm bảo đồng nhất trong tính cước, quản lý sản phẩm và triển khai chính sách kinh doanh.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3>Nâng cao hiệu quả</h3>
+          <p>Thuận lợi xây dựng báo cáo, điều hành và giám sát kinh doanh tập trung, tối ưu hoạt động SXKD.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: LỘ TRÌNH -->
+  <div class="slide" id="s3">
+    <div class="slide-header">
+      <span class="slide-num">02</span>
+      <h1>Lộ Trình Triển Khai</h1>
+    </div>
+    <div class="content">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">1</div>
+          <div class="timeline-content">
+            <div class="timeline-date">01/07/2026</div>
+            <div class="timeline-title">Đợt 1</div>
+            <div class="timeline-desc">Thuê bao đơn lẻ đang PSC có mức cước từ <strong>trên 180.000đ đến 200.000đ</strong> (có VAT)</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">2</div>
+          <div class="timeline-content">
+            <div class="timeline-date">01/08/2026</div>
+            <div class="timeline-title">Đợt 2</div>
+            <div class="timeline-desc">Thuê bao đơn lẻ đang PSC có mức cước từ <strong>trên 200.000đ đến 350.000đ</strong> (có VAT)</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">3</div>
+          <div class="timeline-content">
+            <div class="timeline-date">01/09/2026</div>
+            <div class="timeline-title">Đợt 3</div>
+            <div class="timeline-desc">Rà soát và quy hoạch các thuê bao đơn lẻ hiện hữu còn lại chưa chuyển đổi trong các đợt trước</div>
+          </div>
+        </div>
+      </div>
+      <div class="highlight warning">
+        ⚠️ Từ 01/9/2026: Các thuê bao còn lại chưa tư vấn và chuyển đổi — TCT sẽ thực hiện quy hoạch theo nguyên tắc chương trình chuyển đổi.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: GÓI CƯỚC CHUẨN HOÁ -->
+  <div class="slide" id="s4">
+    <div class="slide-header">
+      <span class="slide-num">03</span>
+      <h1>Bảng Gói Cước Chuẩn Hoá</h1>
+    </div>
+    <div class="content">
+      <table>
+        <thead>
+          <tr>
+            <th>Gói cước</th>
+            <th>Tốc độ</th>
+            <th>Hàng tháng</th>
+            <th>Gói 3 tháng</th>
+            <th>Gói 6 tháng</th>
+            <th>Gói 12/13 tháng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Home S2</strong></td><td>300 Mbps</td><td>190.000đ</td><td>570.000đ</td><td>1.140.000đ</td><td>2.280.000đ</td></tr>
+          <tr><td><strong>Home S3</strong></td><td>400 Mbps</td><td>200.000đ</td><td>600.000đ</td><td>1.200.000đ</td><td>2.400.000đ</td></tr>
+          <tr><td><strong>Home S4</strong></td><td>450 Mbps</td><td>210.000đ</td><td>630.000đ</td><td>1.260.000đ</td><td>2.520.000đ</td></tr>
+          <tr><td><strong>Home S5</strong></td><td>500 Mbps</td><td>220.000đ</td><td>660.000đ</td><td>1.320.000đ</td><td>2.640.000đ</td></tr>
+          <tr><td><strong>Home S6</strong></td><td>500ULM Mbps</td><td>300.000đ</td><td>900.000đ</td><td>1.800.000đ</td><td>3.600.000đ</td></tr>
+          <tr><td><strong>Home S7</strong></td><td>1000 Mbps</td><td>330.000đ</td><td>990.000đ</td><td>1.980.000đ</td><td>3.960.000đ</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight">
+        📌 Phương án chuyển đổi gói cước BRCĐ đơn lẻ chi tiết tại <strong>Phụ lục 01</strong> đính kèm văn bản.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: NGUYÊN TẮC CHUYỂN ĐỔI -->
+  <div class="slide" id="s5">
+    <div class="slide-header">
+      <span class="slide-num">04</span>
+      <h1>Nguyên Tắc Chuyển Đổi Chung</h1>
+    </div>
+    <div class="content">
+      <div class="two-col">
+        <div>
+          <h3>✅ Được phép / Bắt buộc</h3>
+          <ul>
+            <li>Tốc độ sau chuyển đổi <strong>cao hơn</strong> tốc độ cũ</li>
+            <li>Thuê bao dùng IP tĩnh → quy hoạch sang gói có cho phép gán IP tĩnh tương ứng</li>
+            <li>Thuê bao trả sau: dừng gia hạn chu kỳ cũ, áp dụng gói mới</li>
+            <li>Thuê bao trả trước hết hạn ĐTC: chuyển về gói quy hoạch mới</li>
+            <li>Đồng bộ chính sách gói mới vào kịch bản GHTT</li>
+          </ul>
+
+          <h3 style="margin-top:20px">📦 Gói add-on</h3>
+          <p>Thuê bao đang dùng GreenNet, Family Safe, STB, Mesh, Cam, MyTV… → <strong>giữ nguyên trạng thái</strong> gói cước đang sử dụng.</p>
+        </div>
+        <div>
+          <div class="highlight danger">
+            🚫 <strong>KHÔNG</strong> áp dụng lại chính sách cũ (khuyến mãi, giảm giá cục bộ) sau khi chuyển sang chính sách mới.
+          </div>
+          <div class="highlight danger" style="margin-top:12px">
+            🚫 Thuê bao đã quy hoạch sang gói mới <strong>KHÔNG được</strong> chuyển về gói cũ.
+          </div>
+
+          <h3 style="margin-top:20px">⏳ Thuê bao trả trước đang trong chu kỳ</h3>
+          <p>Tiếp tục sử dụng đến hết chu kỳ hiện tại, sau đó chuyển sang chính sách mới.</p>
+          <p style="margin-top:8px; font-size:13px; color:#ffa000;">⚠️ Lưu ý: Không chuyển đổi với các thuê bao chu kỳ dài đã có biến động (Lập HĐ chu kỳ mới hoặc chuyển đổi gói mới trên hệ thống).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: QUY HOẠCH NHÓM THUÊ BAO -->
+  <div class="slide" id="s6">
+    <div class="slide-header">
+      <span class="slide-num">05</span>
+      <h1>Kế Hoạch Chuyển Đổi Gói Đơn Lẻ (PL01)</h1>
+    </div>
+    <div class="content">
+      <h3>Đợt I – 01/07/2026 (Tập ĐL A)</h3>
+      <table>
+        <thead>
+          <tr><th>Tập</th><th>Gói cũ</th><th>Mức cước cũ</th><th>Tốc độ</th><th>Tổng TB</th><th>Gói mới</th><th>Giá mới</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ĐL A</td><td>Home Sẻ chia</td><td>&lt; 90.000đ</td><td>100 Mbps</td><td>2.999</td><td>Home Sẻ chia</td><td>90.000đ</td></tr>
+          <tr><td>ĐL A</td><td>Home Yêu thương</td><td>&lt; 100.000đ</td><td>120 Mbps</td><td>11.284</td><td>Home Yêu thương</td><td>100.000đ</td></tr>
+          <tr><td>ĐL A</td><td>Home Hạnh phúc</td><td>&lt; 110/130K</td><td>150 Mbps</td><td>24.034</td><td>Home Hạnh phúc</td><td>110/130K</td></tr>
+          <tr><td>ĐL A</td><td>Home Net 1</td><td>&lt; 165.000đ</td><td>200 Mbps</td><td><strong>524.343</strong></td><td>Home Net 1</td><td>165.000đ</td></tr>
+          <tr><td>ĐL A</td><td>Home Net 2</td><td>&lt; 180/220K</td><td>300 Mbps</td><td><strong>161.700</strong></td><td>Home Net 2</td><td>180/220K</td></tr>
+          <tr><td>ĐL A</td><td>Home 3 Super</td><td>&lt; 195/230K</td><td>300 Mbps</td><td>18.755</td><td>Home 3 Super</td><td>195/230K</td></tr>
+          <tr><td>ĐL 1</td><td>Các gói Arpu 180–190K, ≤300 Mbps</td><td>180–190K</td><td>≤300 Mbps</td><td>191.465</td><td>Home S2</td><td>190.000đ</td></tr>
+          <tr><td>ĐL 2</td><td>Các gói Arpu 190–200K, ≤300 Mbps</td><td>190–200K</td><td>≤300 Mbps</td><td>19.256</td><td>Home S3</td><td>200.000đ</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Tập ĐL S / ĐL W – Chuyển địa bàn tư vấn</h3>
+      <div class="highlight warning">
+        🔶 <strong>Tập ĐL S</strong> (Arpu 240K–350K): Địa bàn chủ động tư vấn, không quy hoạch tự động.<br>
+        🔶 <strong>Tập ĐL W</strong> (Arpu Fiber từ 350K trở lên): Chưa quy hoạch, giữ nguyên mức giá – địa bàn chủ động chuyển đổi.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: NHÓM ĐL1–17 -->
+  <div class="slide" id="s7">
+    <div class="slide-header">
+      <span class="slide-num">06</span>
+      <h1>Điều Kiện 17 Nhóm Chuyển Đổi (PL02)</h1>
+    </div>
+    <div class="content">
+      <div class="highlight">
+        📋 <strong>Điều kiện chung áp dụng cho tất cả 17 nhóm (ĐL1–ĐL17):</strong><br>
+        - Thuê bao BRCĐ Khách hàng cá nhân, đang dùng gói Internet <strong>đơn lẻ</strong> (không tham gia gói đa dịch vụ).<br>
+        - Mức cước gói và doanh thu Fiber thành phần kỳ t-1 trong khoảng quy định của từng nhóm.
+      </div>
+      <div class="highlight danger">
+        🚫 <strong>Không bao gồm:</strong> Thuê bao KHDN hoặc KHDN dùng gói KHCN · Thuê bao dùng thử · Một số gói cước đặc thù được loại trừ theo từng nhóm.
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Nhóm</th><th>Mức cước (có VAT)</th><th>Thời gian</th><th>Nhóm</th><th>Mức cước (có VAT)</th><th>Thời gian</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ĐL1</td><td>180.000đ &lt; ĐL1 ≤ 190.000đ</td><td>01/7/2026</td><td>ĐL10</td><td>270.000đ &lt; ĐL10 ≤ 280.000đ</td><td>01/8/2026</td></tr>
+          <tr><td>ĐL2</td><td>190.000đ &lt; ĐL2 ≤ 200.000đ</td><td>01/7/2026</td><td>ĐL11</td><td>280.000đ &lt; ĐL11 ≤ 290.000đ</td><td>01/8/2026</td></tr>
+          <tr><td>ĐL3</td><td>200.000đ &lt; ĐL3 ≤ 210.000đ</td><td>01/8/2026</td><td>ĐL12</td><td>290.000đ &lt; ĐL12 ≤ 300.000đ</td><td>01/8/2026</td></tr>
+          <tr><td>ĐL4</td><td>210.000đ &lt; ĐL4 ≤ 220.000đ</td><td>01/8/2026</td><td>ĐL13</td><td>300.000đ &lt; ĐL13 ≤ 310.000đ</td><td>01/8/2026</td></tr>
+          <tr><td>ĐL5</td><td>220.000đ &lt; ĐL5 ≤ 230.000đ</td><td>01/8/2026</td><td>ĐL14</td><td>310.000đ &lt; ĐL14 ≤ 320.000đ</td><td>01/8/2026</td></tr>
+          <tr><td>ĐL6</td><td>230.000đ &lt; ĐL6 ≤ 240.000đ</td><td>01/8/2026</td><td>ĐL15</td><td>320.000đ &lt; ĐL15 ≤ 330.000đ</td><td>01/8/2026</td></tr>
+          <tr><td>ĐL7</td><td>240.000đ &lt; ĐL7 ≤ 250.000đ</td><td>01/8/2026</td><td>ĐL16</td><td>330.000đ &lt; ĐL16 ≤ 340.000đ</td><td>01/8/2026</td></tr>
+          <tr><td>ĐL8</td><td>250.000đ &lt; ĐL8 ≤ 260.000đ</td><td>01/8/2026</td><td>ĐL17</td><td>340.000đ &lt; ĐL17 ≤ 350.000đ</td><td>01/8/2026</td></tr>
+          <tr><td>ĐL9</td><td>260.000đ &lt; ĐL9 ≤ 270.000đ</td><td>01/8/2026</td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: KPI -->
+  <div class="slide" id="s8">
+    <div class="slide-header">
+      <span class="slide-num">07</span>
+      <h1>KPI Điều Hành</h1>
+    </div>
+    <div class="content">
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-value">100%</div>
+          <div class="kpi-label">TB chuyển đổi chạm truyền thông</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value">100%</div>
+          <div class="kpi-label">TB dự kiến chuyển đổi thành công</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value" style="color:#00c853">0%</div>
+          <div class="kpi-label">Tỷ lệ gia hạn gói cũ trước quy hoạch</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value" style="font-size:20px; color:#ffa000">Kế hoạch<br>TCT giao</div>
+          <div class="kpi-label">Tỷ lệ ngưng PSC · Thu cước · Gia hạn T/T+1</div>
+        </div>
+      </div>
+
+      <h3>Lộ trình hoạt động chi tiết</h3>
+      <table>
+        <thead>
+          <tr><th>Nội dung</th><th>Đợt 1</th><th>Đợt 2</th><th>Đợt 3</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>VNP gửi tập TB dự kiến xuống địa bàn rà soát</td><td>19/6 ✓</td><td>Trước 10/7</td><td>Trước 10/8</td></tr>
+          <tr><td>VNP tổng hợp Whitelist/Blacklist từ địa bàn</td><td>24/6</td><td>20/7</td><td>20/8</td></tr>
+          <tr><td>VNP triển khai truyền thông trên điểm chạm KH</td><td>24/6</td><td>24/7</td><td>24/8</td></tr>
+          <tr><td>Chuyển đổi TB trả sau hàng tháng & trả trước (điều kiện cụ thể)</td><td>01/7</td><td>01/8</td><td>01/9</td></tr>
+          <tr><td>Chuyển đổi TB trả trước còn lại (gia hạn không thành công, tạm ngưng…)</td><td>01/8</td><td>01/9</td><td>01/10</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: QUẢN TRỊ RỦI RO -->
+  <div class="slide" id="s9">
+    <div class="slide-header">
+      <span class="slide-num">08</span>
+      <h1>Quản Trị Rủi Ro</h1>
+    </div>
+    <div class="content">
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">⚠️</div>
+          <h3>Chuyển đổi TB hiện hữu khó khăn</h3>
+          <p>Nhiều TB hưởng ưu đãi giảm giá cục bộ, giá thấp hơn giá ban hành.</p>
+          <p style="margin-top:10px; color:#4db8ff">→ VNPT T/TP rà soát chính sách cục bộ, xây dựng kế hoạch truyền thông chi tiết trước khi chuyển đổi. Đào tạo lực lượng bán hàng về kịch bản tư vấn.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📉</div>
+          <h3>Thuê bao Fiber hủy, nợ cước tăng</h3>
+          <p>Khách hàng phản đối chính sách mới, chuyển sang đối thủ cạnh tranh.</p>
+          <p style="margin-top:10px; color:#4db8ff">→ Xây dựng chiến dịch chăm sóc KH, thay thế thiết bị ONT/STB, xây dựng chính sách đối ứng đối thủ. TCT cử nhân sự giám sát trực tiếp tại địa bàn có tỷ lệ chuyển đổi cao.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔄</div>
+          <h3>Tỷ lệ gia hạn sau chuyển đổi thấp</h3>
+          <p>TB không gia hạn sau khi bị chuyển sang gói mới có giá cao hơn.</p>
+          <p style="margin-top:10px; color:#4db8ff">→ TCT theo dõi, đánh giá tỷ lệ gia hạn trên tập chuyển đổi và điều chỉnh kịch bản chăm sóc đối với tập TB gia hạn trả trước.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: PHỐI HỢP THỰC HIỆN -->
+  <div class="slide" id="s10">
+    <div class="slide-header">
+      <span class="slide-num">09</span>
+      <h1>Phân Công Phối Hợp Thực Hiện</h1>
+    </div>
+    <div class="content">
+      <h3>🏢 VNPT-VinaPhone (TCT) – Chủ trì</h3>
+      <ul>
+        <li>Xây dựng sản phẩm/gói cước/chính sách giá; ban hành văn bản, quy trình</li>
+        <li>Xây dựng kịch bản bán hàng, truyền thông; đào tạo tập huấn cho VNPT T/TP</li>
+        <li>Đôn đốc, theo dõi, giám sát, đánh giá công tác triển khai toàn quốc</li>
+        <li>Giám sát thị trường, đối thủ cạnh tranh; xử lý vấn đề kỹ thuật phát sinh</li>
+      </ul>
+
+      <h3>💻 VNPT-IT – Phối hợp</h3>
+      <ul>
+        <li>Khai báo gói cước theo yêu cầu và tiến độ</li>
+        <li>Thực hiện quy hoạch gói cước trên hệ thống đúng lộ trình</li>
+      </ul>
+
+      <h3>🏙️ Các VNPT T/TP – Thực thi tại địa bàn</h3>
+      <div class="highlight danger">
+        🚫 <strong>KHÔNG</strong> tự ý khai báo mới, chỉnh sửa hoặc thay đổi thông số gói cước hiện hữu trên hệ thống.<br>
+        🚫 <strong>KHÔNG</strong> cung cấp cho KH đăng ký mới hoặc KH hiện hữu chuyển vào các gói ngoài quy hoạch.
+      </div>
+      <ul>
+        <li>Rà soát toàn bộ TB hưởng ưu đãi/chiết khấu/chính sách cục bộ; báo cáo TCT</li>
+        <li>Đảm bảo <strong>100% CBCNV</strong> nắm được nội dung để truyền thông đến KH</li>
+        <li>Chủ động triển khai chiến dịch tư vấn KH chuyển đổi sang gói chuẩn hoá</li>
+        <li>Báo cáo định kỳ tiến độ, tỷ lệ khiếu nại, tỷ lệ rời mạng</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: TRUYỀN THÔNG -->
+  <div class="slide" id="s11">
+    <div class="slide-header">
+      <span class="slide-num">10</span>
+      <h1>Kịch Bản Truyền Thông (PL03)</h1>
+    </div>
+    <div class="content">
+      <div class="two-col">
+        <div>
+          <h3>📣 Kênh truyền thông</h3>
+          <ul>
+            <li><strong>SMS Broadcast:</strong> TB trả sau/trả trước theo tập chuyển đổi (nội mạng)</li>
+            <li><strong>Call Bot:</strong> TB trả sau/trả trước (nội mạng & ngoại mạng)</li>
+            <li><strong>Push App (My VNPT):</strong> Toàn bộ TB chuyển đổi</li>
+            <li><strong>OB (Outbound):</strong> Nội mạng & ngoại mạng</li>
+            <li><strong>QC số:</strong> Trong tháng đầu tiên theo tập</li>
+            <li><strong>VNPT TTP:</strong> SMS, Zalo, cuộc gọi trực tiếp trong tuần đầu</li>
+          </ul>
+
+          <h3>⏰ Timeline nhắn/gọi</h3>
+          <ul>
+            <li>Xây dựng nội dung, phân tập KH: <strong>Ngày D-15</strong></li>
+            <li>Thực hiện nhắn tin / gọi: <strong>Ngày D-5</strong></li>
+          </ul>
+        </div>
+        <div>
+          <h3>📋 Xử lý khiếu nại 3 cấp</h3>
+          <div class="highlight success">
+            <strong>Cấp 1 – Cung cấp thông tin:</strong><br>
+            Tổng đài, Chat Online, NVKD, NVKT, Seeding → Giải thích rõ ràng, minh bạch
+          </div>
+          <div class="highlight warning" style="margin-top:8px">
+            <strong>Cấp 2 – Thuyết phục:</strong><br>
+            Chuyển đầu mối BRCĐ bổ sung ưu đãi cho KH
+          </div>
+          <div class="highlight danger" style="margin-top:8px">
+            <strong>Cấp 3 – Khủng hoảng:</strong><br>
+            Chuyển NVKD/NVKT phụ trách khu vực trực tiếp tiếp xúc KH; Hội nhóm/Diễn đàn → Chuyển TCT xử lý theo quy trình Xử lý khủng hoảng
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 12: GIẢI ĐÁP KHIẾU NẠI -->
+  <div class="slide" id="s12">
+    <div class="slide-header">
+      <span class="slide-num">11</span>
+      <h1>Kịch Bản Giải Đáp Khiếu Nại</h1>
+    </div>
+    <div class="content">
+      <div class="qa-item">
+        <div class="qa-q">❓ Tại sao giá cước tăng so với gói cũ?</div>
+        <div class="qa-a">"VNPT đã triển khai nâng cấp tốc độ gói cước của Anh/Chị từ xxMbs lên yyMbs theo chính sách giá khuyến mại. Chính sách giá hiện nay là theo tốc độ mới. Rất mong Anh/Chị thông cảm và tiếp tục ủng hộ dịch vụ của VNPT ạ!"</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">❓ Tại sao Viettel/FPT không tăng mà VNPT lại tăng giá?</div>
+        <div class="qa-a">"Gói cước của FPT và Viettel đó chỉ áp dụng với tốc độ 300Mbps, hiện nay gói cước của Anh/Chị đang là xxMbps cao hơn nhiều so với gói cước của FPT/Viettel mà chi phí cũng chỉ ngang bằng thôi ạ."</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">❓ Có giữ lại chính sách ưu đãi/giảm giá cũ không?</div>
+        <div class="qa-a">"Khi chuyển sang chính sách mới, các chính sách khuyến mại, giảm giá cục bộ trước đây sẽ không được áp dụng tiếp. Tuy nhiên, VNPT cam kết tốc độ internet sau khi chuyển đổi sẽ cao hơn tốc độ cũ để đảm bảo quyền lợi tương xứng với mức cước mới ạ!"</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">❓ Khách hàng không đồng ý, dọa hủy dịch vụ và chuyển mạng khác?</div>
+        <div class="qa-a">"VNPT hướng tới nâng cao chất lượng phục vụ. VNPT đang được đánh giá là nhà mạng có tốc độ tốt nhất hiện nay. Gói cước xxMbps Anh/Chị đang sử dụng tính ra chỉ khoảng 5k-6k/ngày thôi ạ. Rất mong Anh/Chị cân nhắc chất lượng dịch vụ để tiếp tục sử dụng ạ!"</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">❓ Đã đóng trước cước 6/12 tháng — có phải đóng thêm khi chuyển đổi không?</div>
+        <div class="qa-a">"Anh/Chị sẽ tiếp tục sử dụng đến hết chu kỳ cước hiện tại mà không phải đóng thêm tiền. Sau khi hết chu kỳ trả trước, hệ thống mới tự động chuyển đổi sang chính sách cước mới cho các kỳ tiếp theo."</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">❓ Các dịch vụ đi kèm (MyTV, Camera, Mesh…) có bị ảnh hưởng không?</div>
+        <div class="qa-a">"Tất cả các gói dịch vụ cộng thêm (Add-on) như GreenNet, Mesh, Camera, MyTV… sẽ được giữ nguyên trạng thái đang sử dụng, không bị ảnh hưởng bởi việc chuẩn hóa gói cước internet chính ạ."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 13: GIA HẠN TRẢ TRƯỚC -->
+  <div class="slide" id="s13">
+    <div class="slide-header">
+      <span class="slide-num">12</span>
+      <h1>Đồng Bộ Kịch Bản CTHĐ Gia Hạn Trả Trước (PL04)</h1>
+    </div>
+    <div class="content">
+      <h3>Khuyến nghị gói cước</h3>
+      <table>
+        <thead>
+          <tr><th>Tình huống</th><th>Phương án xử lý</th><th>Gói định hướng</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>KH đồng ý chuyển sang gói khuyến nghị khác chính sách mới</td><td>Thực hiện theo yêu cầu KH</td><td>Theo nhu cầu KH và Cross sale</td></tr>
+          <tr><td>KH đồng ý chuyển sang chính sách mới</td><td>Chuyển đổi theo chính sách mới</td><td><strong>Home S2 / Home S3</strong></td></tr>
+          <tr><td>KH từ chối đóng trước cước theo chính sách mới</td><td>Ghi nhận, chuyển phiếu xuống VNPT TTP xử lý</td><td><strong>Home S2 / Home S3</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Kịch bản OB – Cấu trúc cuộc gọi</h3>
+      <div class="cards" style="grid-template-columns: repeat(4, 1fr)">
+        <div class="card" style="text-align:center">
+          <div class="card-icon">👋</div>
+          <h3>Bước I</h3>
+          <p>Mở đầu · Chào · Giới thiệu · Xác nhận thuê bao</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <div class="card-icon">⭐</div>
+          <h3>Bước II</h3>
+          <p>Đo lường độ hài lòng về chất lượng dịch vụ và thái độ phục vụ</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <div class="card-icon">📢</div>
+          <h3>Bước III</h3>
+          <p>Thông báo · Tư vấn · Mời KH GHTT · Xử lý phản ứng theo kịch bản</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <div class="card-icon">✅</div>
+          <h3>Kết thúc</h3>
+          <p>Chốt nội dung · Cảm ơn KH · Mong muốn phục vụ lần sau</p>
+        </div>
+      </div>
+
+      <div class="highlight" style="margin-top:16px">
+        💡 <strong>Ưu tiên thanh toán:</strong> Hướng dẫn KH thanh toán qua <strong>LinkQR</strong> từ Brandname "VNPT" / "HCM800126" — tránh các thông tin không đúng. Chỉ hẹn thanh toán trong tháng kết thúc, không hẹn qua tháng để tránh phát sinh cước trả sau.
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 14: TÓM TẮT -->
+  <div class="slide" id="s14">
+    <div class="slide-header">
+      <span class="slide-num">13</span>
+      <h1>Tổng Kết – Các Điểm Cần Ghi Nhớ</h1>
+    </div>
+    <div class="content">
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">📅</div>
+          <h3>3 đợt chuyển đổi</h3>
+          <p>01/7 · 01/8 · 01/9 — Phạm vi toàn quốc, thuê bao cá nhân đơn lẻ</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📦</div>
+          <h3>Gói chuẩn hoá</h3>
+          <p>Home S2 đến Home S7 (190K–330K/tháng; 300–1000 Mbps)</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⬆️</div>
+          <h3>Tốc độ sau chuyển đổi</h3>
+          <p>Luôn <strong>cao hơn</strong> tốc độ cũ của khách hàng</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎁</div>
+          <h3>Add-on giữ nguyên</h3>
+          <p>GreenNet, MyTV, Mesh, Camera, Family Safe… không bị ảnh hưởng</p>
+        </div>
+      </div>
+
+      <div class="highlight danger" style="margin-top: 20px">
+        🚫 <strong>3 điều KHÔNG được phép tại VNPT T/TP:</strong><br>
+        1. Tự ý khai báo mới / chỉnh sửa thông số gói cước trên hệ thống<br>
+        2. Cung cấp cho KH gói cước ngoài quy hoạch<br>
+        3. Giữ lại chính sách khuyến mãi/giảm giá cục bộ cũ khi chuyển đổi
+      </div>
+
+      <div class="highlight success" style="margin-top: 12px">
+        ✅ <strong>Mục tiêu KPI quan trọng nhất:</strong><br>
+        · 100% thuê bao chuyển đổi chạm truyền thông<br>
+        · 100% thuê bao dự kiến chuyển đổi thành công<br>
+        · 0% tỷ lệ gia hạn gói cũ trước quy hoạch
+      </div>
+    </div>
+  </div>
+
+</div><!-- end slideshow -->
+
+<!-- NAVIGATION -->
+<div class="nav">
+  <button id="prev" onclick="changeSlide(-1)" disabled>← Trước</button>
+  <div class="nav-info" id="nav-info">Slide 1 / 14</div>
+  <button id="next" onclick="changeSlide(1)">Tiếp →</button>
+</div>
+
+<script>
+  let current = 1;
+  const total = 14;
+
+  function changeSlide(dir) {
+    document.getElementById('s' + current).classList.remove('active');
+    current = Math.max(1, Math.min(total, current + dir));
+    document.getElementById('s' + current).classList.add('active');
+    document.getElementById('nav-info').textContent = 'Slide ' + current + ' / ' + total;
+    document.getElementById('prev').disabled = current === 1;
+    document.getElementById('next').disabled = current === total;
+    document.getElementById('progress').style.width = ((current / total) * 100) + '%';
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   changeSlide(-1);
+  });
+
+  // Init progress
+  document.getElementById('progress').style.width = ((1 / total) * 100) + '%';
+</script>
+
+</body>
+</html>
